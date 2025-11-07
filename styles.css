@@ -1,0 +1,101 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "GolosText", Helvetica, sans-serif;
+    font-variant-numeric: lining-nums;
+}
+html{
+    min-height: 100vh;
+}
+body {
+    height: 100vh;
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 8vw, 6rem);
+}
+@font-face {
+    font-family: "GolosText";
+    src: url(./fonts/GolosText.ttf) format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(2rem, 8vw, 7.5rem);
+    text-transform: uppercase;
+    padding: 1rem;
+}
+
+.content__text {
+    line-height: 1;
+    max-width: 100%;
+}
+
+.content__img {
+    display: inline;
+    height: 0.7em;
+    object-fit: cover;
+    vertical-align: baseline;
+    border-radius: 160px;
+}
+
+.content__img.content__img_small {
+    width: 1em;
+}
+
+.content__img.content__img_medium {
+    width: 2.5em;
+}
+
+.content__img.content__img_large {
+    width: 3em;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(300px, 80vw, 1200px);
+    height: 2px;
+    background-color: white;
+    z-index: 1;
+}
+
+.footer__button {
+    position: relative;
+    border: none;
+    color: black;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(2rem, 5vw, 2.5rem);
+    cursor: pointer;
+    white-space: nowrap;
+    background-color: white;
+    clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
+    transition: background-color 0.3s ease;
+    z-index: 2;
+}
+
+.footer__button:hover {
+    background-color: #e0e0e0;
+}
+
